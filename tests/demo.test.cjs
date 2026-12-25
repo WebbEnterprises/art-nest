@@ -1,0 +1,11 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
+const code=fs.readFileSync(path.join(__dirname,'../demo/demo.js'),'utf8');
+const nodes={};for(const name of ['play','progress','stage','a','b','egg','child'])nodes[name]={textContent:'',value:0,style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v},addEventListener(k,v){this[k]=v}};
+let now=0,tick=null,stops=0;
+const context={document:{getElementById:id=>nodes[id]},Date:{now:()=>now},Math,setInterval:f=>{tick=f;return 1},clearInterval:()=>{stops++;tick=null}};
+vm.createContext(context);vm.runInContext(code,context);
+nodes.play.click();assert.equal(nodes.progress.value,0);now=5000;tick();assert.match(nodes.stage.textContent,/Incubation/);now=12000;tick();assert.match(nodes.stage.textContent,/no model was merged/);assert.equal(stops,1);assert.equal(nodes.progress.value,100);
+nodes.play.click();nodes.play.click();assert.equal(nodes.progress.value,0);assert.match(nodes.stage.textContent,/Ready/);
+assert.doesNotMatch(code,/\bfetch\s*\(|WebSocket|XMLHttpRequest|localStorage/);
+console.log('offline geometric demo progression and stop, no network APIs: PASS');

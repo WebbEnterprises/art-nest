@@ -1,0 +1,2 @@
+# External dependency; not vendored in this repository.
+numpy>=1.26,<3

@@ -1,0 +1,12 @@
+:root{color-scheme:dark;--ink:#dae8e8;--muted:#a6b8be;--panel:#15262b;--a:#efad67;--b:#73cee0;--child:#a7e783}
+*{box-sizing:border-box}body{margin:0;background:#071519;color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{max-width:850px;margin:0 auto;padding:40px 24px}h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.1}
+.eyebrow,.note{color:var(--muted)}.eyebrow{font-size:.78rem;letter-spacing:.13em;font-weight:bold}
+.card{border:1px solid #305158;border-radius:18px;background:var(--panel);padding:22px;margin:20px 0}
+svg{display:block;width:100%;max-height:320px}svg circle,svg ellipse{fill:none;stroke-width:3}
+svg path{fill:none;stroke-width:1.2}.a{stroke:var(--a);transition:transform .25s}.b{stroke:var(--b);transition:transform .25s}
+.egg{stroke:#dcd4a0;opacity:0;transition:opacity .35s}.child{stroke:var(--child);opacity:0;transition:opacity .35s}
+progress{width:100%;accent-color:var(--b);height:12px;display:block;margin:12px 0}
+button{border:none;border-radius:8px;background:var(--b);color:#071519;font-weight:bold;cursor:pointer;padding:10px 16px}
+button:disabled{opacity:.5}button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.a,.b,.egg,.child{transition:none}}

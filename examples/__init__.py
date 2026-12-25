@@ -1,0 +1,1 @@
+"""Synthetic numeric examples only."""
